@@ -1,0 +1,1851 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+        "title": "OpenAPI definition",
+        "version": "v0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8091",
+            "description": "Generated server url"
+        }
+    ],
+    "tags": [
+        {
+            "name": "用户账户管理",
+            "description": "用户注册、登录、退出等账户相关接口"
+        }
+    ],
+    "paths": {
+        "/personal/updateInfo": {
+            "put": {
+                "tags": [
+                    "user-controller"
+                ],
+                "operationId": "updateUserResume",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateUserRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/personal/delete": {
+            "put": {
+                "tags": [
+                    "user-controller"
+                ],
+                "operationId": "deleteUser",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/disable": {
+            "put": {
+                "tags": [
+                    "user-controller"
+                ],
+                "operationId": "disableUser",
+                "parameters": [
+                    {
+                        "name": "uid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/able": {
+            "put": {
+                "tags": [
+                    "user-controller"
+                ],
+                "operationId": "ableUser",
+                "parameters": [
+                    {
+                        "name": "uid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/set/authPaper": {
+            "post": {
+                "tags": [
+                    "user-client-controller"
+                ],
+                "operationId": "setAuthPaper",
+                "parameters": [
+                    {
+                        "name": "add",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "pids",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/password/update": {
+            "post": {
+                "tags": [
+                    "用户账户管理"
+                ],
+                "summary": "修改用户密码",
+                "operationId": "updatePassword",
+                "parameters": [
+                    {
+                        "name": "pw",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "npw",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/currentUser/isAdmin": {
+            "post": {
+                "tags": [
+                    "user-client-controller"
+                ],
+                "operationId": "currentIsAdmin",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "boolean"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/currentUser/getId": {
+            "post": {
+                "tags": [
+                    "user-client-controller"
+                ],
+                "operationId": "getCurrentUserId",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/search/word/add": {
+            "post": {
+                "tags": [
+                    "search-recommend-controller"
+                ],
+                "operationId": "addSearchWord",
+                "parameters": [
+                    {
+                        "name": "keyword",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/relation/update": {
+            "post": {
+                "tags": [
+                    "user-relation-controller"
+                ],
+                "operationId": "updateRelationByUid",
+                "parameters": [
+                    {
+                        "name": "uid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/msg/sendMsg": {
+            "post": {
+                "tags": [
+                    "message-controller"
+                ],
+                "operationId": "sendMsg",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/history/update": {
+            "post": {
+                "tags": [
+                    "user-history-controller"
+                ],
+                "operationId": "updateOne",
+                "parameters": [
+                    {
+                        "name": "pid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/history/delete": {
+            "post": {
+                "tags": [
+                    "user-history-controller"
+                ],
+                "operationId": "delete",
+                "parameters": [
+                    {
+                        "name": "pids",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "format": "int64"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/fav/remove": {
+            "post": {
+                "tags": [
+                    "user-favorite-controller"
+                ],
+                "operationId": "removePaperfromFav",
+                "parameters": [
+                    {
+                        "name": "pid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    },
+                    {
+                        "name": "fid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/fav/deleteFav": {
+            "post": {
+                "tags": [
+                    "user-favorite-controller"
+                ],
+                "operationId": "deleteFav",
+                "parameters": [
+                    {
+                        "name": "fid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/fav/createFav": {
+            "post": {
+                "tags": [
+                    "user-favorite-controller"
+                ],
+                "operationId": "createFav",
+                "parameters": [
+                    {
+                        "name": "favName",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/fav/changeName": {
+            "post": {
+                "tags": [
+                    "user-favorite-controller"
+                ],
+                "operationId": "changeFavName",
+                "parameters": [
+                    {
+                        "name": "fid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "name",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/fav/add": {
+            "post": {
+                "tags": [
+                    "user-favorite-controller"
+                ],
+                "operationId": "addPapertoFav",
+                "parameters": [
+                    {
+                        "name": "pid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    },
+                    {
+                        "name": "fid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/fav/Batch": {
+            "post": {
+                "tags": [
+                    "user-favorite-controller"
+                ],
+                "operationId": "ProcessFavBatch",
+                "parameters": [
+                    {
+                        "name": "pid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    },
+                    {
+                        "name": "fids",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "format": "int32"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/claim": {
+            "post": {
+                "tags": [
+                    "user-auth-controller"
+                ],
+                "operationId": "claim",
+                "parameters": [
+                    {
+                        "name": "uid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "pid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/register": {
+            "post": {
+                "tags": [
+                    "email-auth-controller"
+                ],
+                "operationId": "register",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/orcid/sendRedis": {
+            "post": {
+                "tags": [
+                    "orcid-controller"
+                ],
+                "operationId": "redirectToOrcidAuth1",
+                "parameters": [
+                    {
+                        "name": "uid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/auth/claim": {
+            "post": {
+                "tags": [
+                    "user-auth-controller"
+                ],
+                "operationId": "claim_1",
+                "parameters": [
+                    {
+                        "name": "uid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "array",
+                                "items": {
+                                    "type": "integer",
+                                    "format": "int32"
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/authentation": {
+            "post": {
+                "tags": [
+                    "user-auth-controller"
+                ],
+                "operationId": "authentation",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/appeal/judge": {
+            "post": {
+                "tags": [
+                    "appeal-controller"
+                ],
+                "operationId": "judgeAppeal",
+                "parameters": [
+                    {
+                        "name": "appealEntryId",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "acceptAppeal",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/appeal/create": {
+            "post": {
+                "tags": [
+                    "appeal-controller"
+                ],
+                "operationId": "createAppeal",
+                "parameters": [
+                    {
+                        "name": "appellantUid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "sameName",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "conflictPaperPid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/account/login": {
+            "post": {
+                "tags": [
+                    "用户账户管理"
+                ],
+                "summary": "管理员登录",
+                "operationId": "adminLogin",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AdminLoginRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/account/register": {
+            "post": {
+                "tags": [
+                    "用户账户管理"
+                ],
+                "summary": "用户注册",
+                "operationId": "register_1",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/account/login": {
+            "post": {
+                "tags": [
+                    "用户账户管理"
+                ],
+                "summary": "用户登录",
+                "operationId": "login",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/{uid}": {
+            "get": {
+                "tags": [
+                    "user-client-controller"
+                ],
+                "operationId": "getUserById",
+                "parameters": [
+                    {
+                        "name": "uid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/getUserByName/{account}": {
+            "get": {
+                "tags": [
+                    "user-client-controller"
+                ],
+                "operationId": "getUserByName",
+                "parameters": [
+                    {
+                        "name": "account",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/currentUser": {
+            "get": {
+                "tags": [
+                    "user-client-controller"
+                ],
+                "operationId": "getCurrentUser",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/user/account/logout": {
+            "get": {
+                "tags": [
+                    "用户账户管理"
+                ],
+                "summary": "用户退出登录",
+                "operationId": "logout",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/system/load": {
+            "get": {
+                "tags": [
+                    "load-controller"
+                ],
+                "operationId": "getSystemLoad",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoadMetrics"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/search/word/get": {
+            "get": {
+                "tags": [
+                    "search-recommend-controller"
+                ],
+                "operationId": "getSearchWord",
+                "parameters": [
+                    {
+                        "name": "keyword",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/relation/get": {
+            "get": {
+                "tags": [
+                    "user-relation-controller"
+                ],
+                "operationId": "searchRelationByUid",
+                "parameters": [
+                    {
+                        "name": "uid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/personal/info": {
+            "get": {
+                "tags": [
+                    "用户账户管理"
+                ],
+                "summary": "获取当前登录用户信息",
+                "operationId": "personalInfo",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/personal/homeInfo": {
+            "get": {
+                "tags": [
+                    "user-controller"
+                ],
+                "operationId": "getUserHomeInfo",
+                "parameters": [
+                    {
+                        "name": "uid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/personal/getResume": {
+            "get": {
+                "tags": [
+                    "user-controller"
+                ],
+                "operationId": "getUserResume",
+                "parameters": [
+                    {
+                        "name": "uid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/personal/allInfo": {
+            "get": {
+                "tags": [
+                    "user-controller"
+                ],
+                "operationId": "getUserAllInfo",
+                "parameters": [
+                    {
+                        "name": "uid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/msg/getMsg": {
+            "get": {
+                "tags": [
+                    "message-controller"
+                ],
+                "operationId": "getMsg",
+                "parameters": [
+                    {
+                        "name": "rid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/history/getAPage": {
+            "get": {
+                "tags": [
+                    "user-history-controller"
+                ],
+                "operationId": "getAPage",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/fav/searchAll": {
+            "get": {
+                "tags": [
+                    "user-favorite-controller"
+                ],
+                "operationId": "searchAll",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/fav/pidInUserFav": {
+            "get": {
+                "tags": [
+                    "user-favorite-controller"
+                ],
+                "operationId": "ReturnPidsInAllUserFavs",
+                "parameters": [
+                    {
+                        "name": "pid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/fav/papers": {
+            "get": {
+                "tags": [
+                    "user-favorite-controller"
+                ],
+                "operationId": "getPapersByFid",
+                "parameters": [
+                    {
+                        "name": "fid",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/verify": {
+            "get": {
+                "tags": [
+                    "email-auth-controller"
+                ],
+                "operationId": "verifyEmail",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/orcid": {
+            "get": {
+                "tags": [
+                    "orcid-controller"
+                ],
+                "operationId": "redirectToOrcidAuth",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        },
+        "/auth/orcid/callback": {
+            "get": {
+                "tags": [
+                    "orcid-controller"
+                ],
+                "operationId": "orcidCallback",
+                "parameters": [
+                    {
+                        "name": "code",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/getListToClaim": {
+            "get": {
+                "tags": [
+                    "user-auth-controller"
+                ],
+                "operationId": "getListToClaim",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/getClaimedList": {
+            "get": {
+                "tags": [
+                    "user-auth-controller"
+                ],
+                "operationId": "getClaimedList",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/auth/getClaimList": {
+            "get": {
+                "tags": [
+                    "user-auth-controller"
+                ],
+                "operationId": "getClaimList",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/appeal/getpage": {
+            "get": {
+                "tags": [
+                    "appeal-controller"
+                ],
+                "operationId": "displayAppeal",
+                "parameters": [
+                    {
+                        "name": "quantity",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "index",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    {
+                        "name": "handled",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/personal/info": {
+            "get": {
+                "tags": [
+                    "用户账户管理"
+                ],
+                "summary": "获取当前登录管理员信息",
+                "operationId": "adminPersonalInfo",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomResponse"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/admin/account/logout": {
+            "get": {
+                "tags": [
+                    "用户账户管理"
+                ],
+                "summary": "管理员退出登录",
+                "operationId": "adminLogout",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "UpdateUserRequest": {
+                "type": "object",
+                "properties": {
+                    "uid": {
+                        "type": "integer",
+                        "description": "用户ID",
+                        "format": "int32",
+                        "example": 1
+                    },
+                    "nickName": {
+                        "type": "string",
+                        "description": "用户昵称",
+                        "example": "new_nickname"
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "用户描述",
+                        "example": "My description"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "真实姓名",
+                        "example": "John Doe"
+                    },
+                    "gender": {
+                        "type": "integer",
+                        "description": "性别（0女 1男 2未知）",
+                        "format": "int32",
+                        "example": 1
+                    },
+                    "institution": {
+                        "type": "string",
+                        "description": "所在机构",
+                        "example": "Beijing University"
+                    },
+                    "otherFields": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "object",
+                            "description": "其他更新字段",
+                            "example": {
+                                "avatar": "url",
+                                "background": "url"
+                            }
+                        },
+                        "description": "其他更新字段",
+                        "example": {
+                            "avatar": "url",
+                            "background": "url"
+                        }
+                    }
+                },
+                "description": "用户信息更新请求"
+            },
+            "CustomResponse": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "message": {
+                        "type": "string"
+                    },
+                    "data": {
+                        "type": "object"
+                    }
+                }
+            },
+            "AdminLoginRequest": {
+                "type": "object",
+                "properties": {
+                    "username": {
+                        "type": "string",
+                        "description": "管理员用户名",
+                        "example": "admin"
+                    },
+                    "password": {
+                        "type": "string",
+                        "description": "管理员密码",
+                        "example": "adminPassword123"
+                    }
+                },
+                "description": "管理员登录请求"
+            },
+            "RegisterRequest": {
+                "type": "object",
+                "properties": {
+                    "username": {
+                        "type": "string",
+                        "description": "用户名",
+                        "example": "john_doe"
+                    },
+                    "password": {
+                        "type": "string",
+                        "description": "密码",
+                        "example": "password123"
+                    },
+                    "confirmedPassWord": {
+                        "type": "string",
+                        "description": "确认密码",
+                        "example": "password123"
+                    },
+                    "email": {
+                        "type": "string",
+                        "description": "邮箱",
+                        "example": "john@example.com"
+                    }
+                },
+                "description": "用户注册请求"
+            },
+            "LoginRequest": {
+                "type": "object",
+                "properties": {
+                    "username": {
+                        "type": "string",
+                        "description": "用户名",
+                        "example": "john_doe"
+                    },
+                    "password": {
+                        "type": "string",
+                        "description": "密码",
+                        "example": "password123"
+                    }
+                },
+                "description": "用户登录请求"
+            },
+            "User": {
+                "type": "object",
+                "properties": {
+                    "uid": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "avatar": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "password": {
+                        "type": "string"
+                    },
+                    "nickName": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "isVerify": {
+                        "type": "boolean"
+                    },
+                    "stats": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "intention": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "integer",
+                            "format": "int32"
+                        }
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "gender": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "background": {
+                        "type": "string"
+                    },
+                    "field": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "institution": {
+                        "type": "string"
+                    },
+                    "createDate": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "deleteDate": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "favBias": {
+                        "type": "integer",
+                        "format": "int32"
+                    }
+                }
+            },
+            "LoadMetrics": {
+                "type": "object",
+                "properties": {
+                    "systemLoad": {
+                        "type": "number",
+                        "format": "double"
+                    },
+                    "activeThreads": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "usedMemory": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "loadIndex": {
+                        "type": "number",
+                        "format": "double"
+                    }
+                }
+            }
+        }
+    }
+}
